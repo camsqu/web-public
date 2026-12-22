@@ -15,4 +15,4 @@ npm run deploy   # build and deploy
 - `src/styles/site.css`: both skins. Classic and Aero are two sets of variables at the top.
 - `public/.well-known/`: webfinger and OpenID discovery for Tailscale sign-in. **Do not remove these**, or logins break.
 
-The Aero skin uses [Selawik](https://github.com/microsoft/Selawik), Microsoft's open-source stand-in for Segoe UI.
+The Aero skin uses Segoe UI where it is installed (Windows) and Open Sans everywhere else.

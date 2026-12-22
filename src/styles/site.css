@@ -27,7 +27,7 @@
 }
 
 [data-skin='aero'] {
-  --font: Selawik, 'Segoe UI', sans-serif;
+  --font: 'Segoe UI', 'Open Sans Variable', sans-serif;
   --display: 300;
   --ink-top: #fff;
   --heading: #0b4a7a;
