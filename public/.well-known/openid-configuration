@@ -1,0 +1,34 @@
+{
+  "issuer": "https://squireframe.cloudflareaccess.com/cdn-cgi/access/sso/oidc/63fc33cd4374a18903131512e28cc5a826128d572726ecc37e31633ddd2da389",
+  "authorization_endpoint": "https://squireframe.cloudflareaccess.com/cdn-cgi/access/sso/oidc/63fc33cd4374a18903131512e28cc5a826128d572726ecc37e31633ddd2da389/authorization",
+  "token_endpoint": "https://squireframe.cloudflareaccess.com/cdn-cgi/access/sso/oidc/63fc33cd4374a18903131512e28cc5a826128d572726ecc37e31633ddd2da389/token",
+  "jwks_uri": "https://squireframe.cloudflareaccess.com/cdn-cgi/access/sso/oidc/63fc33cd4374a18903131512e28cc5a826128d572726ecc37e31633ddd2da389/jwks",
+  "userinfo_endpoint": "https://squireframe.cloudflareaccess.com/cdn-cgi/access/sso/oidc/63fc33cd4374a18903131512e28cc5a826128d572726ecc37e31633ddd2da389/userinfo",
+  "scopes_supported": [
+    "openid",
+    "email",
+    "profile",
+    "groups"
+  ],
+  "grant_types_supported": [
+    "authorization_code"
+  ],
+  "response_modes_supported": [
+    "query",
+    "fragment",
+    "form_post"
+  ],
+  "token_endpoint_auth_methods": [
+    "client_secret_basic",
+    "client_secret_post"
+  ],
+  "response_types_supported": [
+    "code"
+  ],
+  "id_token_signing_alg_values_supported": [
+    "RS256"
+  ],
+  "subject_types_supported": [
+    "public"
+  ]
+}

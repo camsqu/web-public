@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/cameron.jpeg';
+import { site, windows } from '../data/site';
+import Caption from './Caption.astro';
+---
+
+<div class="stack" id="windows">
+  {
+    windows.map((w, i) => (
+      <article class="win">
+        <h2 class="bar">
+          <button type="button" aria-expanded={i === windows.length - 1 ? 'true' : 'false'} aria-controls={`pane-${w.id}`}>
+            <span class="tab">{w.tab}</span>
+            {w.years && <span class="years">{w.years}</span>}
+            <Caption id={w.id} />
+          </button>
+        </h2>
+        <div class="pane" id={`pane-${w.id}`}>
+          {w.photo && (
+            <div class="photo">
+              <Image src={portrait} alt={site.name} width={118} height={118} densities={[1, 2, 3]} loading="eager" />
+            </div>
+          )}
+          <div class="copy">
+            <h3>{w.heading}</h3>
+            {w.body.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<script>
+  // The front window is the last one in the stack, and CSS opens only that one.
+  const stack = document.getElementById('windows')!;
+  stack.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('.bar button');
+    const win = button?.closest('.win');
+    if (!button || !win || win === stack.lastElementChild) return;
+    stack.append(win);
+    for (const b of stack.querySelectorAll('.bar button')) {
+      b.setAttribute('aria-expanded', String(b === button));
+    }
+    button.focus({ preventScroll: true });
+  });
+</script>

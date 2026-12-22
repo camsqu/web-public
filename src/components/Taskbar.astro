@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="taskbar">
+  <a class="task" href={`mailto:${site.email}`}>Say hello</a>
+  <a class="task" href={site.linkedin}>LinkedIn</a>
+  <a class="task" href={site.github}>GitHub</a>
+  <div class="skins" role="group" aria-label="Appearance">
+    <button class="task" type="button" data-set-skin="classic" aria-pressed="false">Classic</button>
+    <button class="task" type="button" data-set-skin="aero" aria-pressed="true">Aero</button>
+  </div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-skin]');
+  const sync = () => {
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.setSkin === root.dataset.skin));
+  };
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      root.dataset.skin = b.dataset.setSkin;
+      try {
+        localStorage.setItem('skin', b.dataset.setSkin!);
+      } catch {}
+      sync();
+    });
+  }
+  sync();
+</script>
