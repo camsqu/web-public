@@ -8,5 +8,7 @@
     "not_found_handling": "404-page"
   },
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // Required by `wrangler preview`, which builds every branch other than main.
+  "previews": {}
 }
