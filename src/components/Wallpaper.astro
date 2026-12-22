@@ -7,9 +7,9 @@
 <svg class="wallpaper" aria-hidden="true" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#021f35"></stop>
-      <stop offset=".5" stop-color="#065474"></stop>
-      <stop offset="1" stop-color="#129a96"></stop>
+      <stop offset="0" style="stop-color: var(--sky-1)"></stop>
+      <stop offset=".5" style="stop-color: var(--sky-2)"></stop>
+      <stop offset="1" style="stop-color: var(--sky-3)"></stop>
     </linearGradient>
     <radialGradient id="glow">
       <stop offset="0" stop-color="#e2ffb4" stop-opacity=".95"></stop>
@@ -31,11 +31,13 @@
     </linearGradient>
   </defs>
   <rect width="1440" height="860" fill="url(#sky)"></rect>
-  <ellipse cx="330" cy="560" rx="560" ry="300" fill="url(#pool)"></ellipse>
-  <ellipse cx="1220" cy="640" rx="640" ry="420" fill="url(#glow)"></ellipse>
-  <path d="M-40 520C240 400 520 470 800 520S1250 420 1500 270V420C1260 560 1060 640 800 620S240 520-40 640Z" fill="url(#soft)"></path>
-  <path d="M-40 455C220 330 500 390 790 455S1260 400 1500 215V262C1270 440 1070 520 790 492S230 372-40 492Z" fill="url(#bright)"></path>
-  <path d="M-40 640C260 520 560 640 850 640S1300 520 1500 420V446C1310 552 1110 676 850 668S270 556-40 664Z" fill="url(#bright)"></path>
-  <path d="M-40 760C300 640 640 800 940 740S1340 620 1500 590V860H-40Z" fill="url(#soft)"></path>
-  <path d="M-40 800C320 690 680 830 980 770S1360 680 1500 662V676C1370 696 1200 750 985 788S330 712-40 816Z" fill="url(#bright)"></path>
+  <g class="lights">
+    <ellipse cx="330" cy="560" rx="560" ry="300" fill="url(#pool)"></ellipse>
+    <ellipse cx="1220" cy="640" rx="640" ry="420" fill="url(#glow)"></ellipse>
+    <path d="M-40 520C240 400 520 470 800 520S1250 420 1500 270V420C1260 560 1060 640 800 620S240 520-40 640Z" fill="url(#soft)"></path>
+    <path d="M-40 455C220 330 500 390 790 455S1260 400 1500 215V262C1270 440 1070 520 790 492S230 372-40 492Z" fill="url(#bright)"></path>
+    <path d="M-40 640C260 520 560 640 850 640S1300 520 1500 420V446C1310 552 1110 676 850 668S270 556-40 664Z" fill="url(#bright)"></path>
+    <path d="M-40 760C300 640 640 800 940 740S1340 620 1500 590V860H-40Z" fill="url(#soft)"></path>
+    <path d="M-40 800C320 690 680 830 980 770S1360 680 1500 662V676C1370 696 1200 750 985 788S330 712-40 816Z" fill="url(#bright)"></path>
+  </g>
 </svg>

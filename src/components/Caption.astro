@@ -8,15 +8,15 @@ const { id } = Astro.props;
     [0, 20, 43].map((x) => (
       <g transform={`translate(${x} 0)`}>
         <path d="M0 0H20V18H0Z" fill="#0a0a0a" />
-        <path d="M0 0H19V17H0Z" fill="#fff" />
-        <path d="M1 1H19V17H1Z" fill="#808080" />
-        <path d="M1 1H18V16H1Z" fill="#c0c0c0" />
+        <path d="M0 0H19V17H0Z" style="fill: var(--cap-hi)" />
+        <path d="M1 1H19V17H1Z" style="fill: var(--cap-lo)" />
+        <path d="M1 1H18V16H1Z" style="fill: var(--cap-face)" />
       </g>
     ))
   }
-  <path d="M5 12H12V14H5ZM24 3H35V5H24Z"></path>
-  <path d="M24.500 4H34.500V13H24.500Z" fill="none" stroke="#000"></path>
-  <path d="M48 4L56 12M56 4L48 12" stroke="#000" stroke-width="2"></path>
+  <path d="M5 12H12V14H5ZM24 3H35V5H24Z" style="fill: var(--cap-ink)"></path>
+  <path d="M24.500 4H34.500V13H24.500Z" fill="none" style="stroke: var(--cap-ink)"></path>
+  <path d="M48 4L56 12M56 4L48 12" style="stroke: var(--cap-ink)" stroke-width="2"></path>
 </svg>
 <svg class="caption caption-aero only-aero" aria-hidden="true" width="106" height="21" viewBox="0 0 106 21">
   <defs>
