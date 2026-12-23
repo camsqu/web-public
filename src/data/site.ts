@@ -52,10 +52,10 @@ export const windows: Win[] = [
   {
     id: 'about',
     tab: 'About me',
-    heading: 'Computers since 2002',
+    heading: "Hi, I'm Cameron",
     photo: true,
     body: [
-      'I started with HTML in high school, then taught myself Windows Server in virtual machines, for fun. I have been working on computers since 2012.',
+      'I have been playing with computers since 2002 and working on them since 2012. I started with HTML in high school, then taught myself Windows Server in virtual machines, for fun.',
       'Most of my spare time goes into my homelab and cars. I also like public transit and security flaws, both physical and virtual.',
     ],
   },
