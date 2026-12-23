@@ -1,3 +1,16 @@
+/* Pixel font for Classic. See src/fonts/ms-sans-serif/LICENSE.txt. */
+@font-face {
+  font-family: 'Pixel Sans';
+  src: url('../fonts/ms-sans-serif/ms_sans_serif.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pixel Sans';
+  font-weight: 700;
+  src: url('../fonts/ms-sans-serif/ms_sans_serif_bold.woff2') format('woff2');
+  font-display: swap;
+}
+
 /* Skins: every visual difference between Classic and Aero is a variable here
    or in the "Skin details" section at the end. Each skin has a dark set that
    follows the system setting. */
@@ -13,8 +26,8 @@
 }
 
 [data-skin='classic'] {
-  --font: 'Libre Franklin Variable', Arial, sans-serif;
-  --display: 800;
+  --font: 'Pixel Sans', Arial, sans-serif;
+  --display: 700;
   --ink-top: #000;
   --heading: #000;
   --page-top: #fff;
@@ -503,6 +516,49 @@ html:not(.js) .skins {
 }
 html[data-skin='classic']:not(.js) .stack .win .bar {
   background: var(--title);
+}
+/* The font is drawn on an 11px grid, so its sizes are multiples of 11 (or of
+   5.5 on phones, whose screens have the pixels for it). */
+[data-skin='classic'] body {
+  --text: 22px;
+  --title-size: 33px;
+  font-size: var(--text);
+  line-height: 1.4;
+  word-spacing: 0.09em;
+  -webkit-font-smoothing: none;
+}
+[data-skin='classic'] :is(.intro p, .bar button, .missing .bar, .years, .projects h3, .task, figcaption) {
+  font-size: var(--text);
+}
+[data-skin='classic'] :is(.copy h3, .projects h2, blockquote) {
+  font-size: var(--title-size);
+}
+[data-skin='classic'] :is(h1, h2) {
+  letter-spacing: 0;
+}
+[data-skin='classic'] h1 {
+  font-size: 66px;
+}
+[data-skin='classic'] :is(button, .task) {
+  word-spacing: inherit;
+}
+/* Only the pressed button was bold on the real taskbar. */
+[data-skin='classic'] .task:not([aria-pressed='true']) {
+  font-weight: 400;
+}
+@media (max-width: 760px) {
+  [data-skin='classic'] body {
+    --text: 16.5px;
+    --title-size: 22px;
+  }
+  [data-skin='classic'] h1 {
+    font-size: 44px;
+  }
+}
+@media (max-width: 480px) {
+  [data-skin='classic'] .task {
+    padding: 0 7px;
+  }
 }
 [data-skin='classic'] .bar button:focus-visible {
   outline: 1px dotted #fff;

@@ -12,7 +12,6 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@fontsource-variable/libre-franklin": "^5.3.1",
     "@fontsource-variable/open-sans": "^5.3.1",
     "astro": "^7.5.3"
   },
