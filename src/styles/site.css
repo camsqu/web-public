@@ -419,6 +419,7 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 28px clamp(40px, 6vw, 88px);
+  margin-bottom: clamp(36px, 4vw, 48px);
 }
 .lead > * {
   flex: 1 1 420px;
