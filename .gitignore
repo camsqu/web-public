@@ -1,2 +1,7 @@
 .DS_Store
-ng/
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars*
+.env*

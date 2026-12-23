@@ -1,0 +1,23 @@
+---
+import Taskbar from '../components/Taskbar.astro';
+import Wallpaper from '../components/Wallpaper.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" noindex>
+  <main class="desktop missing">
+    <Wallpaper />
+    <div class="wrap">
+      <article class="win">
+        <h1 class="bar"><span class="tab">Page not found</span></h1>
+        <div class="pane">
+          <div class="copy">
+            <p>There is nothing at this address.</p>
+            <p><a href="/">Go to the home page</a></p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <Taskbar />
+</Base>

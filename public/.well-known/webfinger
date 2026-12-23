@@ -1,0 +1,9 @@
+{
+  "subject": "acct:cameron@cameronsquire.com",
+  "links": [
+    {
+      "rel": "http://openid.net/specs/connect/1.0/issuer",
+      "href": "https://squireframe.cloudflareaccess.com/cdn-cgi/access/sso/oidc/63fc33cd4374a18903131512e28cc5a826128d572726ecc37e31633ddd2da389"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+---
+import Logo from '../components/Logo.astro';
+import Taskbar from '../components/Taskbar.astro';
+import Tree from '../components/Tree.astro';
+import Wallpaper from '../components/Wallpaper.astro';
+import Windows from '../components/Windows.astro';
+import Base from '../layouts/Base.astro';
+import { homelab, site } from '../data/site';
+---
+
+<Base>
+  <main>
+    <div class="desktop">
+      <Wallpaper />
+      <header class="wrap intro">
+        <div class="name">
+          <Logo />
+          <h1>{site.name}</h1>
+        </div>
+        <p>{site.tagline}</p>
+      </header>
+      <section class="desk" aria-label="About, work and education">
+        <div class="wrap"><Windows /></div>
+      </section>
+    </div>
+
+    <section class="wrap projects" id="projects">
+      <h2>Things I build</h2>
+      <div class="lead">
+        <div>
+          <h3>Bin night bot</h3>
+          <p>
+            A Discord bot that tells a house which bins go out and when. It checks the Recology pickup schedule, pings
+            everyone the day before, and stops nagging once someone marks it done.
+          </p>
+          <p>
+            I built it for my roommates on Cloudflare Workers, with cron triggers for the reminders and D1 to remember what
+            it already sent.
+          </p>
+        </div>
+        <figure>
+          <blockquote><strong>Last call.</strong> If they're not out, you're choosing chaos.</blockquote>
+          <figcaption>An actual reminder from the bot</figcaption>
+        </figure>
+      </div>
+      <div class="lead">
+        <div>
+          <h3>Homelab</h3>
+          <p>
+            One VMware host with 17 virtual machines. It runs a Cisco phone system with voicemail, a Satisfactory server,
+            Home Assistant, and nearly every Windows from 2000 to 10.
+          </p>
+          <p>
+            Angela is the Linux server that runs everything from single sign-on and Grafana to Tesla monitoring, my docs
+            server and my HomeKit project.
+          </p>
+        </div>
+        <figure>
+          <div class="tree"><Tree nodes={homelab} /></div>
+          <figcaption>Some of what's on it</figcaption>
+        </figure>
+      </div>
+    </section>
+    <p class="wrap source"><a href="https://github.com/camsqu/web-public">Source on GitHub</a></p>
+  </main>
+  <Taskbar />
+</Base>

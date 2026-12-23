@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/libre-franklin/wght.css';
+import '@fontsource-variable/open-sans/wght.css';
+import '../styles/site.css';
+import LowRes from '../components/LowRes.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  noindex?: boolean;
+}
+const { title = site.title, noindex = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-skin="aero">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={site.tagline} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.tagline} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <script is:inline>
+      // Runs before first paint so a saved skin never flashes.
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('skin') === 'classic') document.documentElement.dataset.skin = 'classic';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <LowRes />
+    <slot />
+  </body>
+</html>

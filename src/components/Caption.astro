@@ -1,0 +1,48 @@
+---
+// Window buttons are decoration, one set per skin. The title bar is the control.
+const { id } = Astro.props;
+---
+
+<svg class="caption only-classic" aria-hidden="true" width="64" height="18" viewBox="0 0 64 18">
+  {
+    [0, 20, 43].map((x) => (
+      <g transform={`translate(${x} 0)`}>
+        <path d="M0 0H20V18H0Z" fill="#0a0a0a" />
+        <path d="M0 0H19V17H0Z" style="fill: var(--cap-hi)" />
+        <path d="M1 1H19V17H1Z" style="fill: var(--cap-lo)" />
+        <path d="M1 1H18V16H1Z" style="fill: var(--cap-face)" />
+      </g>
+    ))
+  }
+  <path d="M5 12H12V14H5ZM24 3H35V5H24Z" style="fill: var(--cap-ink)"></path>
+  <path d="M24.500 4H34.500V13H24.500Z" fill="none" style="stroke: var(--cap-ink)"></path>
+  <path d="M48 4L56 12M56 4L48 12" style="stroke: var(--cap-ink)" stroke-width="2"></path>
+</svg>
+<svg class="caption caption-aero only-aero" aria-hidden="true" width="106" height="21" viewBox="0 0 106 21">
+  <defs>
+    <linearGradient id={`close-${id}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaa596"></stop>
+      <stop offset=".48" stop-color="#c9553c"></stop>
+      <stop offset=".5" stop-color="#a92409"></stop>
+      <stop offset="1" stop-color="#e58a5f"></stop>
+    </linearGradient>
+    <linearGradient id={`cap-${id}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"></stop>
+      <stop offset=".48" stop-color="#fff" stop-opacity=".25"></stop>
+      <stop offset=".5" stop-color="#0a3a55" stop-opacity=".3"></stop>
+      <stop offset="1" stop-color="#fff" stop-opacity=".3"></stop>
+    </linearGradient>
+  </defs>
+  <path d="M.5 0V15Q.5 20.500 6 20.500H57V0Z" fill={`url(#cap-${id})`} stroke="#0a2a40" stroke-opacity=".7"></path>
+  <path d="M28.500 0V20" stroke="#0a2a40" stroke-opacity=".6"></path>
+  <path d="M57 0V20.500H100Q105.500 20.500 105.500 15V0Z" fill={`url(#close-${id})`} stroke="#3d1108" stroke-opacity=".7"></path>
+  <g fill="none" stroke="#0a2a40" stroke-opacity=".55">
+    <path d="M10 12.500H19" stroke-width="5"></path>
+    <path d="M38.500 6.500H47.500V13.500H38.500Z" stroke-width="4"></path>
+  </g>
+  <g fill="none" stroke="#fff">
+    <path d="M10.500 12.500H18.500" stroke-width="3"></path>
+    <path d="M38.500 6.500H47.500V13.500H38.500Z" stroke-width="2"></path>
+    <path d="M77 6L85 14M85 6L77 14" stroke-width="2.600"></path>
+  </g>
+</svg>
