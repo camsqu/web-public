@@ -548,7 +548,7 @@ html[data-skin='classic']:not(.js) .stack .win .bar {
    because it is untested there. */
 @media (resolution: 2dppx) and (not (prefers-contrast: more)) {
   @supports not (font: -apple-system-body) {
-    :is(h1, h2:not(.bar), h3, p, blockquote, figcaption, .tab, .years, .caption, .task) {
+    :is(h1:not(.bar), h2:not(.bar), h3, p, blockquote, figcaption, .tab, .years, .caption, .task) {
       filter: url('#lowres');
     }
     .task:hover {
