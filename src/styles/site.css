@@ -557,6 +557,89 @@ html[data-skin='classic']:not(.js) .stack .win .bar {
   }
 }
 
+/* Cursors, drawn for this site after the ones each Windows shipped with. */
+[data-skin='classic'] {
+  cursor: url('../assets/cursors/classic-arrow.png') 0 0, auto;
+  cursor: image-set(url('../assets/cursors/classic-arrow.png') 1x, url('../assets/cursors/classic-arrow-2x.png') 2x) 0 0, auto;
+}
+[data-skin='classic'] :is(.copy, .projects) :is(h2, h3, p, blockquote, figcaption) {
+  cursor: url('../assets/cursors/classic-text.png') 4 9, text;
+  cursor: image-set(url('../assets/cursors/classic-text.png') 1x, url('../assets/cursors/classic-text-2x.png') 2x) 4 9, text;
+}
+[data-skin='classic'] :is(a, .task, .bar button, .copy p a, .projects p a) {
+  cursor: url('../assets/cursors/classic-hand.png') 5 0, pointer;
+  cursor: image-set(url('../assets/cursors/classic-hand.png') 1x, url('../assets/cursors/classic-hand-2x.png') 2x) 5 0, pointer;
+}
+[data-skin='aero'] {
+  cursor: url('../assets/cursors/aero-arrow.png') 1 1, auto;
+  cursor: image-set(url('../assets/cursors/aero-arrow.png') 1x, url('../assets/cursors/aero-arrow-2x.png') 2x) 1 1, auto;
+}
+[data-skin='aero'] :is(.copy, .projects) :is(h2, h3, p, blockquote, figcaption) {
+  cursor: text;
+}
+[data-skin='aero'] :is(a, .task, .bar button, .copy p a, .projects p a) {
+  cursor: url('../assets/cursors/aero-hand.png') 7 1, pointer;
+  cursor: image-set(url('../assets/cursors/aero-hand.png') 1x, url('../assets/cursors/aero-hand-2x.png') 2x) 7 1, pointer;
+}
+
+/* Motion. The window animations are in Windows.astro. */
+[data-skin='classic'] .task:active {
+  padding-top: 2px;
+  text-indent: 1px;
+  box-shadow: var(--task-on-shadow);
+}
+.zoom-title {
+  position: fixed;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-left: 16px;
+  background: var(--title);
+  color: var(--bar-ink);
+  font: 600 17px/1.2 var(--font);
+  pointer-events: none;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-skin='aero'] .task {
+    transition: box-shadow 0.25s;
+  }
+  /* Light runs across the glass of a window you point at. */
+  [data-skin='aero'] .stack .win:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / 0.4) 50%, transparent 58%) 100% 0 / 300% 100%
+      no-repeat;
+    pointer-events: none;
+  }
+  [data-skin='aero'] .stack .win:not(:last-child):hover::after {
+    background-position: 0 0;
+    transition: background-position 0.7s ease-out;
+  }
+  /* Switching skins: Aero fades in, Classic repaints in bands from the top. */
+  ::view-transition-group(root) {
+    animation-duration: 0.35s;
+  }
+  [data-skin='classic']::view-transition-old(root) {
+    animation: none;
+  }
+  [data-skin='classic']::view-transition-new(root) {
+    animation: repaint 0.4s steps(12);
+    mix-blend-mode: normal;
+  }
+  @keyframes repaint {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
 /* Solid frames for anyone who asks for less see-through, or cannot blur. */
 @media (prefers-reduced-transparency: reduce) {
   [data-skin='aero'] {

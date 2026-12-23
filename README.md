@@ -13,6 +13,7 @@ npm run deploy   # build and deploy
 - `src/data/site.ts`: the words in the windows, and the contact links.
 - `src/pages/index.astro`: the page, including the projects.
 - `src/styles/site.css`: both skins. Classic and Aero are two sets of variables at the top, each with a dark set that follows the system setting.
+- `src/assets/cursors/`: arrow, hand and text cursors at 1x and 2x, drawn for this site.
 - `public/.well-known/`: webfinger and OpenID discovery for Tailscale sign-in. **Do not remove these**, or logins break.
 
 The Aero skin uses Segoe UI where it is installed (Windows) and Open Sans everywhere else.

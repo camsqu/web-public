@@ -20,11 +20,17 @@ import { site } from '../data/site';
   };
   for (const b of buttons) {
     b.addEventListener('click', () => {
-      root.dataset.skin = b.dataset.setSkin;
+      if (b.dataset.setSkin === root.dataset.skin) return;
+      const apply = () => {
+        root.dataset.skin = b.dataset.setSkin;
+        sync();
+      };
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still || !document.startViewTransition) apply();
+      else document.startViewTransition(apply);
       try {
         localStorage.setItem('skin', b.dataset.setSkin!);
       } catch {}
-      sync();
     });
   }
   sync();

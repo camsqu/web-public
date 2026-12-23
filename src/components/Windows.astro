@@ -35,14 +35,62 @@ import Caption from './Caption.astro';
 <script>
   // The front window is the last one in the stack, and CSS opens only that one.
   const stack = document.getElementById('windows')!;
+  const wins = () => [...stack.querySelectorAll<HTMLElement>('.win')];
+
+  // Windows 98: the title bar zooms, in visible steps, to where the window opens.
+  function zoomTitle(win: HTMLElement, from: DOMRect) {
+    const to = win.querySelector('.bar')!.getBoundingClientRect();
+    const ghost = document.createElement('div');
+    ghost.className = 'zoom-title';
+    ghost.ariaHidden = 'true';
+    ghost.textContent = win.querySelector('.tab')!.textContent;
+    document.body.append(ghost);
+    const frame = (r: DOMRect) => ({
+      left: `${r.left}px`,
+      top: `${r.top}px`,
+      width: `${r.width}px`,
+      height: `${r.height}px`,
+    });
+    const timing = { duration: 240, easing: 'steps(8)' };
+    win.animate([{ opacity: 0 }, { opacity: 0 }], timing);
+    ghost.animate([frame(from), frame(to)], timing).finished.finally(() => ghost.remove());
+  }
+
+  // Aero: the window swings up out of the glass while the others slide over.
+  function openGlass(win: HTMLElement, before: Map<HTMLElement, DOMRect>) {
+    const easing = 'cubic-bezier(0.1, 0.9, 0.2, 1)';
+    for (const other of wins()) {
+      if (other === win) continue;
+      const a = before.get(other)!;
+      const b = other.getBoundingClientRect();
+      if (a.left === b.left && a.top === b.top) continue;
+      other.animate([{ translate: `${a.left - b.left}px ${a.top - b.top}px` }, { translate: '0 0' }], {
+        duration: 260,
+        easing,
+      });
+    }
+    win.animate(
+      [
+        { opacity: 0, transform: 'perspective(1200px) rotateX(-7deg) scale(0.93)' },
+        { opacity: 1, transform: 'perspective(1200px) rotateX(0) scale(1)' },
+      ],
+      { duration: 280, easing },
+    );
+  }
+
   stack.addEventListener('click', (event) => {
     const button = (event.target as Element).closest<HTMLButtonElement>('.bar button');
-    const win = button?.closest('.win');
+    const win = button?.closest<HTMLElement>('.win');
     if (!button || !win || win === stack.lastElementChild) return;
+    const before = new Map(wins().map((w) => [w, w.getBoundingClientRect()]));
+    const from = button.getBoundingClientRect();
     stack.append(win);
     for (const b of stack.querySelectorAll('.bar button')) {
       b.setAttribute('aria-expanded', String(b === button));
     }
     button.focus({ preventScroll: true });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.documentElement.dataset.skin === 'classic') zoomTitle(win, from);
+    else openGlass(win, before);
   });
 </script>
