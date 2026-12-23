@@ -1,0 +1,40 @@
+---
+// A folder tree like the left side of Explorer. A node with children is a folder.
+export interface Node {
+  name: string;
+  children?: Node[];
+}
+interface Props {
+  nodes: Node[];
+}
+const { nodes } = Astro.props;
+---
+
+<ul>
+  {
+    nodes.map((n) => (
+      <li>
+        <span class="node">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            {n.children ? (
+              <>
+                <path d="M1 3H6V4H14V13H1Z" fill="#6b5200" />
+                <path d="M2 4H5V5H13V12H2Z" fill="#ffd75e" />
+                <path d="M2 6H13V7H2Z" fill="#fff0b0" />
+              </>
+            ) : (
+              <>
+                <path d="M1 2H15V11H10V13H12V14H4V13H6V11H1Z" fill="#3c4650" />
+                <path d="M2 3H14V10H2Z" fill="#d5dde3" />
+                <path d="M3 4H13V9H3Z" fill="#0a7fae" />
+                <path d="M3 4H8V5H5V7H3Z" fill="#8cdcf5" />
+              </>
+            )}
+          </svg>
+          {n.name}
+        </span>
+        {n.children && <Astro.self nodes={n.children} />}
+      </li>
+    ))
+  }
+</ul>

@@ -417,7 +417,7 @@ a:hover {
 .lead {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 28px clamp(40px, 6vw, 88px);
   margin-bottom: clamp(36px, 4vw, 48px);
 }
@@ -444,6 +444,53 @@ blockquote {
 }
 blockquote strong {
   font-weight: 600;
+}
+/* The branches are borders: one down the list, one across to each item. */
+.tree {
+  padding: clamp(14px, 2vw, 20px);
+  border: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 24px;
+}
+.tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tree ul ul {
+  padding-left: 8px;
+}
+.tree li li {
+  position: relative;
+  padding-left: 18px;
+}
+.tree li li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-left: 1px dotted var(--line);
+}
+.tree li li:last-child::before {
+  bottom: auto;
+  height: 12px;
+}
+.tree li li::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 14px;
+  border-top: 1px dotted var(--line);
+}
+.node {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.node svg {
+  flex: none;
 }
 figcaption {
   margin-top: 12px;
@@ -579,7 +626,7 @@ html[data-skin='classic']:not(.js) .stack .win .bar {
    because it is untested there. */
 @media (resolution: 2dppx) and (not (prefers-contrast: more)) {
   @supports not (font: -apple-system-body) {
-    :is(h1:not(.bar), h2:not(.bar), h3, p, blockquote, figcaption, .tab, .years, .caption, .task) {
+    :is(h1:not(.bar), h2:not(.bar), h3, p, blockquote, figcaption, .tab, .years, .caption, .task, .node) {
       filter: url('#lowres');
     }
     .task:hover {

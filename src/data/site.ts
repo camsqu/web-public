@@ -60,3 +60,21 @@ export const windows: Win[] = [
     ],
   },
 ];
+
+// Names only: leave hostnames and version numbers off the public site.
+export const homelab = [
+  {
+    name: 'Homelab',
+    children: [
+      { name: 'Angela' },
+      { name: 'Cisco Call Manager' },
+      { name: 'Cisco Unity' },
+      { name: 'Home Assistant' },
+      { name: 'Satisfactory' },
+      {
+        name: 'Windows',
+        children: ['2000', 'ME', 'XP', 'Vista', '7', '8.1', '10'].map((v) => ({ name: `Windows ${v}` })),
+      },
+    ],
+  },
+];
