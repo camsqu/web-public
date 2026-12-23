@@ -1,6 +1,8 @@
 ---
+import '@fontsource-variable/libre-franklin/wght.css';
 import '@fontsource-variable/open-sans/wght.css';
 import '../styles/site.css';
+import LowRes from '../components/LowRes.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -35,6 +37,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
+    <LowRes />
     <slot />
   </body>
 </html>

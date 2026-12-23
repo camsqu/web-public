@@ -1,7 +1,0 @@
-"MS Sans Serif" by lou: https://fontstruct.com/fontstructions/show/1384746
-"MS Sans Serif Bold" by lou: https://fontstruct.com/fontstructions/show/1384862
-
-Licensed under Creative Commons Attribution Share Alike 3.0:
-https://creativecommons.org/licenses/by-sa/3.0/
-
-The WOFF2 files are the unmodified conversions shipped with 98.css 0.1.21.

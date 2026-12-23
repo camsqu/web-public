@@ -15,6 +15,6 @@ npm run deploy   # build and deploy
 - `src/styles/site.css`: both skins. Classic and Aero are two sets of variables at the top, each with a dark set that follows the system setting.
 - `public/.well-known/`: webfinger and OpenID discovery for Tailscale sign-in. **Do not remove these**, or logins break.
 
-The Classic skin uses a pixel MS Sans Serif by lou (CC BY-SA 3.0, see `src/fonts/ms-sans-serif/`). It is drawn on an 11px grid, so keep its sizes to multiples of 11.
-
 The Aero skin uses Segoe UI where it is installed (Windows) and Open Sans everywhere else.
+
+On 2x screens, `src/components/LowRes.astro` redraws text at standard-monitor resolution, so it looks like it did on a 1080p display. Delete its block in `site.css` to turn that off.
