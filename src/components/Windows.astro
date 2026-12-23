@@ -37,6 +37,26 @@ import Caption from './Caption.astro';
   const stack = document.getElementById('windows')!;
   const wins = () => [...stack.querySelectorAll<HTMLElement>('.win')];
 
+  // Reserve room for the tallest window, so opening another never moves the page.
+  function reserve() {
+    stack.style.minHeight = '';
+    stack.classList.add('measuring');
+    const panes = [...stack.querySelectorAll<HTMLElement>('.pane')].map((p) => p.getBoundingClientRect().height);
+    const all = stack.getBoundingClientRect().height;
+    stack.classList.remove('measuring');
+    const others = panes.reduce((sum, h) => sum + h, 0) - Math.max(...panes);
+    const gaps = (panes.length - 1) * parseFloat(getComputedStyle(stack.querySelector('.pane')!).marginTop);
+    stack.style.minHeight = `${Math.ceil(all - others - gaps)}px`;
+  }
+  let width = 0;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === width) return;
+    width = entry.contentRect.width;
+    reserve();
+  }).observe(stack);
+  document.fonts.addEventListener('loadingdone', reserve);
+  new MutationObserver(reserve).observe(document.documentElement, { attributeFilter: ['data-skin'] });
+
   // Windows 98: the title bar zooms, in visible steps, to where the window opens.
   function zoomTitle(win: HTMLElement, from: DOMRect) {
     const to = win.querySelector('.bar')!.getBoundingClientRect();

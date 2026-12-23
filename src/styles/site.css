@@ -292,7 +292,7 @@ a:hover {
 .stack .win:nth-child(4) {
   margin-left: calc(3 * var(--step));
 }
-.js .stack .win:not(:last-child) :is(.pane, .caption) {
+.js .stack:not(.measuring) .win:not(:last-child) :is(.pane, .caption) {
   display: none;
 }
 .bar {
@@ -367,6 +367,29 @@ a:hover {
   margin-top: 14px;
 }
 
+/* On phones the photo sits beside the heading, so About me is not much taller
+   than the other windows. */
+@media (max-width: 560px) {
+  .pane {
+    display: block;
+  }
+  .photo {
+    float: left;
+    width: 96px;
+    height: 96px;
+    margin-right: 16px;
+    padding: 5px;
+  }
+  .photo + .copy h3 {
+    display: flex;
+    align-items: center;
+    min-height: 96px;
+  }
+  .copy p {
+    clear: left;
+  }
+}
+
 /* Projects */
 .projects {
   padding-block: clamp(48px, 6vw, 80px);
@@ -396,10 +419,17 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 28px clamp(40px, 6vw, 88px);
-  margin-bottom: clamp(36px, 4vw, 48px);
 }
 .lead > * {
   flex: 1 1 420px;
+}
+.source {
+  padding-bottom: 24px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.source a {
+  color: inherit;
 }
 figure {
   margin: 0;
@@ -566,7 +596,7 @@ html[data-skin='classic']:not(.js) .stack .win .bar {
   cursor: url('../assets/cursors/classic-text.png') 4 9, text;
   cursor: image-set(url('../assets/cursors/classic-text.png') 1x, url('../assets/cursors/classic-text-2x.png') 2x) 4 9, text;
 }
-[data-skin='classic'] :is(a, .task, .bar button, .copy p a, .projects p a) {
+[data-skin='classic'] :is(a, .task, .bar button, .copy p a, .projects p a, .source a) {
   cursor: url('../assets/cursors/classic-hand.png') 5 0, pointer;
   cursor: image-set(url('../assets/cursors/classic-hand.png') 1x, url('../assets/cursors/classic-hand-2x.png') 2x) 5 0, pointer;
 }
@@ -577,7 +607,7 @@ html[data-skin='classic']:not(.js) .stack .win .bar {
 [data-skin='aero'] :is(.copy, .projects) :is(h2, h3, p, blockquote, figcaption) {
   cursor: text;
 }
-[data-skin='aero'] :is(a, .task, .bar button, .copy p a, .projects p a) {
+[data-skin='aero'] :is(a, .task, .bar button, .copy p a, .projects p a, .source a) {
   cursor: url('../assets/cursors/aero-hand.png') 7 1, pointer;
   cursor: image-set(url('../assets/cursors/aero-hand.png') 1x, url('../assets/cursors/aero-hand-2x.png') 2x) 7 1, pointer;
 }
